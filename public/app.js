@@ -1,100 +1,81 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const names = [
+        "Ana Martins",
+        "Carlos Souza",
+        "Fernanda Lima",
+        "João Oliveira",
+        "Mariana Costa",
+        "Pedro Almeida",
+        "Camila Rocha",
+        "Lucas Fernandes",
+        "Beatriz Gomes"
+    ];
 
+    // Obter os elementos do DOM
+    const sectionListElement = document.getElementById("list-container");
+    const inputListAddElement = document.getElementById("list-add");
+    const buttonListAddElement = document.getElementsByClassName("btn")[0];
 
-//document.addEventListener("DOMContentLoaded", async () => {
-const names = [
-    "Ana Martins",
-    "Carlos Souza",
-    "Fernanda Lima",
-    "João Oliveira",
-    "Mariana Costa",
-    "Pedro Almeida",
-    "Camila Rocha",
-    "Lucas Fernandes",
-    "Beatriz Gomes"
-];
+    // Criar o elemento <ul> que vai conter a lista
+    const ulElement = document.createElement("ul");
+    ulElement.classList.add("list-names"); // Adicionar uma classe (método recomendado)
 
+    // Inserir a <ul> no container principal da página
+    sectionListElement.append(ulElement);
 
-// Obter os elementos 
-const sectionListElement = document.getElementById("list-container");
-const inputListAddElement = document.getElementById("list-add");
-const buttonListAddElement = document.getElementsByClassName("btn")[0];
+    // Função para criar um item da lista (<li>) com um botão de excluir
+    function createListItem(name) {
+        // Criar o elemento <li>
+        const liElement = document.createElement("li");
 
-console.log(sectionListElement, inputListAddElement, buttonListAddElement)
+        // Criar o botão "Excluir"
+        const buttonDeleteElement = document.createElement("button");
+        buttonDeleteElement.innerHTML = "<strong>Excluir</strong>";
+        
+        // Adicionar o evento de clique para o botão "Excluir"
+        buttonDeleteElement.addEventListener("click", (event) => {
+            onDelete(event);
+        });
 
+        // Adicionar o nome e o botão ao elemento <li>
+        liElement.append(name, "  ", buttonDeleteElement);
 
-// Criar um ELEMENTO ul - elemento que engloba uma lista 
-const ulElement = document.createElement("ul");
-// Adicionar uma classe - JEITO NÃO RECOMENDADO
-ulElement.setAttribute("class", "list-names");
-// AQUI O ELEMENTO JÁ EXISTE, JÁ ESTÁ REFERENCIADO EM UMA CONSTANTE.
-// PORÉM NÃO FOI INSERIDO NA ÁVORE DOM
-console.log(ulElement);
-
-/*
-//iNSERIR ENO NÓ DO CONTAINER PRINCIPAL DA ÁRVORE DOM
-sectionListElement.append(ulElement);
-
-
-names.forEach((name) => {
-    // Criar o elemento li, item de uma lista
-    const liElement = document.createElement("li");
-
-    // Adicionar um conteúdo texto no elemento li
-    liElement.innerText = name;
-
-    //console.log(liElement);
-
-    // Criar o botao excluir
-    const buttonDeleteElement = document.createElement("button");
-    buttonDeleteElement.innerHTML = "<strong>Excluir</strong>";
-    buttonDeleteElement.addEventListener("click", (event) => {
-        onDelete(event);
-    });
-
-    // console.log(buttonDeleteElement);
-
-    liElement.append("   ", buttonDeleteElement);
-
-    // Adicionar na árvore DOM, no nosso ul principal
-    ulElement.append(liElement);
-});
-
-
-
-buttonListAddElement.addEventListener("click", (event) => {
-    event.preventDefault();
-
-    const inputValue = inputListAddElement.value;
-
-    if (inputValue === "") {
-        return;
+        return liElement;
     }
 
-    // Criar o elemento li, item de uma lista
-    const liElement = document.createElement("li");
+    // Função para deletar um item da lista
+    function onDelete(event) {
+        // event.currentTarget se refere ao botão que foi clicado
+        // .parentElement se refere ao elemento pai do botão, que é o <li>
+        const listItem = event.currentTarget.parentElement;
+        listItem.remove(); // Remove o <li> da árvore DOM
+    }
 
-    const buttonDeleteElement = document.createElement("button");
-
-    buttonDeleteElement.addEventListener("click", (event) => {
-        onDelete(event);
+    // Popular a lista inicial com os nomes do array
+    names.forEach((name) => {
+        const liElement = createListItem(name);
+        ulElement.append(liElement); // Adicionar o <li> à <ul>
     });
 
+    // Adicionar um evento de clique para o botão "Adicionar"
+    buttonListAddElement.addEventListener("click", (event) => {
+        event.preventDefault(); // Impede o comportamento padrão do formulário (recarregar a página)
 
-    buttonDeleteElement.innerHTML = "<strong>Excluir</strong>";
+        const inputValue = inputListAddElement.value.trim(); // Pega o valor e remove espaços em branco
 
-    // Adicionar um conteúdo texto no elemento li
-    liElement.append(inputValue, buttonDeleteElement);
+        if (inputValue === "") {
+            alert("Por favor, digite um nome.");
+            return; // Para a execução se o campo estiver vazio
+        }
 
-    // Adicionar na árvore DOM, no nosso ul principal
-    ulElement.append(liElement);
+        // Criar um novo item de lista com o valor do input
+        const liElement = createListItem(inputValue);
+        
+        // Adicionar o novo item à lista na página
+        ulElement.append(liElement);
 
-    inputListAddElement.value = "";
-
+        // Limpar o campo de input e focar nele novamente
+        inputListAddElement.value = "";
+        inputListAddElement.focus();
+    });
 });
-
-function onDelete(event) {
-}
-
-*/
-
-//});
